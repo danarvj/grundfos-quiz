@@ -1,0 +1,81 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { personas, situations } from "../../data/quiz";
+import type { PersonaId } from "../../data/quiz";
+import { content } from "../../data/content";
+import moneyman from "../../images/moneyman.png";
+import eco from "../../images/eco.png";
+import comfort from "../../images/comfort.png";
+import hero from "../../images/hero.png";
+
+export function getStaticPaths() {
+  return Object.keys(personas).map((persona) => ({ params: { persona } }));
+}
+const id = Astro.params.persona as PersonaId;
+const p = personas[id];
+const personaImages = {
+  "saving-specialist": { src: moneyman.src, alt: "Illustration of a man putting coins into a piggy bank" },
+  "planet-preserver": { src: eco.src, alt: "Illustration for the Planet Preserver personality" },
+  "comfort-captain": { src: comfort.src, alt: "Illustration for the Comfort Captain personality" },
+  "steadfast-superhero": { src: hero.src, alt: "Illustration for the Steadfast Superhero personality" },
+};
+const personaImage = personaImages[id];
+---
+<Layout title={`You’re ${p.article} ${p.name}!`}>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Your home personality</p>
+      <h1>You’re {p.article}<br />{p.name}!</h1>
+      <p><strong>{p.tagline}</strong></p>
+      <p>{p.intro}</p>
+    </div>
+    <img
+      class="art"
+      src={personaImage.src}
+      alt={personaImage.alt}
+    />
+  </section>
+
+  <div class="band">
+    {p.keywords.map((k) => <span>{k}</span>)}
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Your situation">
+    {situations.map((s, i) => (
+      <button class="tab" role="tab" id={`tab-${s.id}`} aria-controls={`panel-${s.id}`} data-tab={s.id}>
+        {i + 1}. {s.title.replace("I’m ", "").replace("I already ", "")}
+      </button>
+    ))}
+  </div>
+
+  <h2>What would you like to explore?</h2>
+  {situations.map((s) => (
+    <div role="tabpanel" id={`panel-${s.id}`} aria-labelledby={`tab-${s.id}`} data-panel={s.id} hidden>
+      <div class="topics">
+        {content[id][s.id].map((c, i) => (
+          <a class="topic" href={c.href ?? "#"}>
+            <div class="topic-head">
+              <span class="badge">{String(i + 1).padStart(2, "0")}</span>
+              <span class="persona-label">{p.name}</span>
+            </div>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+            <span class="cta">{c.cta} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  ))}
+</Layout>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+  const panels = [...document.querySelectorAll<HTMLElement>("[data-panel]")];
+  function select(id: string) {
+    if (!tabs.some((t) => t.dataset.tab === id)) id = "renting";
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === id)));
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => { history.replaceState(null, "", `#${t.dataset.tab}`); select(t.dataset.tab!); }));
+  select(location.hash.slice(1));
+</script>

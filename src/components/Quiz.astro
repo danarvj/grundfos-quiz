@@ -1,0 +1,100 @@
+---
+import { questions, situations } from "../data/quiz";
+const letters = ["A", "B", "C", "D"];
+---
+<form data-quiz>
+  <!-- Start -->
+  <section data-step>
+    <p class="eyebrow">Your home personality</p>
+    <h1>What kind of homeowner<br />are you?</h1>
+    <h2 style="color:var(--ink);font-size:1.3rem">Discover what makes a home feel like home to you!</h2>
+    <p>
+      Everyone has different priorities when it comes to their home. Some value comfort, others care more about
+      sustainability or saving money. Take our quick and easy quiz to discover your home personality. Whether you are
+      renting, dreaming of your future home or already have a place of your own, there’s new information to learn!
+    </p>
+    <p>Ready to find your home personality?</p>
+    <button type="button" class="btn" data-next>Take the test!</button>
+  </section>
+
+  <!-- Questions 1–7 -->
+  {questions.map((q, qi) => (
+    <section data-step data-question hidden>
+      <p class="eyebrow">Your home personality / Question {qi + 1}</p>
+      <h1 tabindex="-1">{q.prompt}</h1>
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend style="margin-bottom:8px">Choose one answer.</legend>
+        <div class="options">
+          {q.options.map((o, oi) => (
+            <label class="option">
+              <input type="radio" name={q.id} value={o.persona} required />
+              <span class="letter">{letters[oi]}.</span>
+              <span>{o.text}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="nav">
+        <button type="button" class="link" data-back>Back</button>
+        <button type="button" class="link" data-next disabled>Next question</button>
+      </div>
+    </section>
+  ))}
+
+  <!-- Question 8: situation -->
+  <section data-step data-situation hidden>
+    <p class="eyebrow">Your home personality / Your situation</p>
+    <h1 tabindex="-1">How does home relate to you?</h1>
+    <p style="color:var(--muted)">Your personality stays the same. Your living situation helps us make the advice useful.</p>
+    <div class="cards">
+      {situations.map((s, i) => (
+        <label class="card">
+          <input type="radio" name="situation" value={s.id} />
+          <span class="num">0{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p class="line">{s.line}</p>
+          <p class="desc">{s.description}</p>
+          <span class="cta">{s.cta}</span>
+        </label>
+      ))}
+    </div>
+    <div class="nav">
+      <button type="button" class="link" data-back>Back</button>
+      <button type="button" class="link" data-finish disabled>See my result!</button>
+    </div>
+  </section>
+</form>
+
+<script>
+  import { pickPersona } from "../lib/scoring";
+  import type { PersonaId } from "../data/quiz";
+
+  const form = document.querySelector<HTMLFormElement>("[data-quiz]")!;
+  const steps = [...form.querySelectorAll<HTMLElement>("[data-step]")];
+  let current = 0;
+
+  function show(n: number) {
+    current = n;
+    steps.forEach((s, i) => (s.hidden = i !== n));
+    steps[n].querySelector<HTMLElement>("h1")?.focus();
+    window.scrollTo({ top: 0 });
+  }
+
+  steps.forEach((step, i) => {
+    step.querySelector("[data-next]")?.addEventListener("click", () => show(i + 1));
+    step.querySelector("[data-back]")?.addEventListener("click", () => show(i - 1));
+    // enable Next / See my result once an answer is picked
+    step.addEventListener("change", () => {
+      step.querySelector<HTMLButtonElement>("[data-next], [data-finish]")!.disabled = false;
+    });
+  });
+
+  form.querySelector("[data-finish]")!.addEventListener("click", () => {
+    const answers = [...form.querySelectorAll<HTMLInputElement>("[data-question] input:checked")].map(
+      (el) => el.value as PersonaId
+    );
+    const situation = form.querySelector<HTMLInputElement>("input[name=situation]:checked")!.value;
+    const { winner } = pickPersona(answers);
+    window.location.href = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/result/${winner}/#${situation}`;
+  });
+</script>
