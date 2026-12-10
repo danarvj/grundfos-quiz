@@ -23,7 +23,7 @@ export const personas: Record<
     article: "a",
     tagline: "You like knowing that everything just works.",
     intro:
-      "TODO: write final copy. Reliable, prepared, and quick to fix a small problem before it grows.",
+      "You value reliability and are always prepared for unexpected issues. You act quickly to fix small problems before they become bigger ones.",
     keywords: ["Reliability", "Prevention", "Built to last", "Peace of mind"],
   },
   "comfort-captain": {
@@ -31,16 +31,16 @@ export const personas: Record<
     article: "a",
     tagline: "You like a home that feels good every single day.",
     intro:
-      "TODO: write final copy. Warmth, good water pressure and small luxuries matter to you.",
+      "You appreciate the little things that make a home feel warm and welcoming. You look for ways to use less water and energy and to make things last.",
     keywords: ["Warmth", "Water pressure", "Everyday ease", "Little luxuries"],
   },
   "planet-preserver": {
     name: "Planet Preserver",
     article: "a",
-    tagline: "You like knowing your home treads lightly.",
+    tagline: "Sustainability & responsibility!",
     intro:
-      "TODO: write final copy. You look for ways to use less water and energy and to make things last.",
-    keywords: ["Less waste", "Water saving", "Energy use", "Sustainable choices"],
+      "You care about the impact your everyday choices have on the planet. Saving water and energy matters to you, and you're willing to make thoughtful changes to create a more sustainable home and future. .",
+    keywords: ["Reducing energy consumption", "Everyday sustainable habits", "Making responsible choices"],
   },
 };
 
