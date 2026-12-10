@@ -76,22 +76,22 @@ const SS = "saving-specialist", SH = "steadfast-superhero", CC = "comfort-captai
 export const questions: Question[] = [
   {
     id: "afternoon",
-    prompt: "Which of these would you happily spend an entire afternoon doing?",
+    prompt: "When I use the washing machine...",
     options: [
-      { text: "Exploring a flea market in search of hidden treasures.", persona: SS },
-      { text: "Learning a practical skill I’ve always wanted to master.", persona: SH },
-      { text: "Preparing a three-course dinner for friends.", persona: CC },
-      { text: "Turning a balcony into a little green oasis.", persona: PP },
+      { text: "I appreciate quick programs that allows me to do my laundry faster and easier", persona: CC },
+      { text: "I choose the ECO program whenever possible, to reduce water and energy consumption.", persona: PP },
+      { text: "I wait until I have a full load, to keep my laundry costs down.", persona: SS },
+      { text: "I regularly clean the filter and check the drum, to prevent unexpected issues.", persona: SH },
     ],
   },
   {
     id: "water",
-    prompt: "Think about how you use water at home. Which of these sounds most like you?",
+    prompt: "Imagine you could receive one of these gifts for your home. Which would you choose?",
     options: [
-      { text: "I brush my teeth. I never leave the tap running.", persona: PP },
-      { text: "I take a shower. Good water pressure makes all the difference to me.", persona: CC },
-      { text: "I do laundry. I usually wait until I have a full load before starting the washing machine.", persona: SS },
-      { text: "I notice a dripping tap. I’d rather deal with it before it becomes a bigger problem.", persona: SH },
+      { text: "A set of soft, comfortable cushions for my sofa.", persona: CC },
+      { text: "A smart device that helps me track my household expenses. ", persona: SS },
+      { text: "A set of solar-powered lights for my home.", persona: PP },
+      { text: "A complete professional toolkit for home repairs.", persona: SH },
     ],
   },
   {
@@ -131,7 +131,7 @@ export const questions: Question[] = [
       { text: "Arrange for someone to check on the house.", persona: SH },
       { text: "Make sure the house will be warm when I return.", persona: CC },
       { text: "Adjust the household settings to avoid paying for things I’m not using.", persona: SS },
-      { text: "Unplug devices that don’t need to be running.", persona: PP },
+      { text: "Make sure no food goes to waste while I'm away.", persona: PP },
     ],
   },
   {
